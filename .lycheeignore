@@ -1,0 +1,12 @@
+# Patterns excluded by the "Check for broken links" workflow (.github/workflows/broken-links.yml),
+# which runs lychee over the raw source files rather than the built site.
+
+# Liquid template placeholders. In source, hrefs like {{project.link}} are not yet
+# expanded, so lychee reads them as literal relative paths and reports "Cannot find
+# file". %7B%7B is the URL-encoded "{{". The built site is checked separately by
+# broken-links-site.yml, which sees the rendered URLs.
+%7B%7B
+
+# IEEE Xplore answers automated requests with 418 "I'm a teapot" regardless of the
+# user agent. The links resolve fine in a browser.
+ieeexplore\.ieee\.org
