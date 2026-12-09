@@ -1,25 +1,53 @@
 ---
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
+
 @charset "utf-8";
 
-// Dimensions
-$max-content-width: {{ site.max_width }};
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
 
-@import
-  "variables",
-  "themes",
-  "layout",
-  "base",
-  "distill",
-  "cv",
-  "tabs",
-  "typograms",
-  "font-awesome/fontawesome",
-  "font-awesome/brands",
-  "font-awesome/solid",
-  "font-awesome/regular",
-  "tabler-icons/tabler-icons.scss",
-  "tabler-icons/tabler-icons-filled.scss",
-  "tabler-icons/tabler-icons-outline.scss"
-;
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{site.max_width | default: "930px"}}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/* A darker companion to LiU's turquoise keeps links readable on white. */
+:root {
+  --global-theme-color: #006775;
+  --global-hover-color: #004c57;
+  --global-hover-text-color: #fff;
+}
+
+/* LiU's website uses this turquoise; dark backgrounds provide contrast. */
+html[data-theme="dark"] {
+  --global-theme-color: #3dd2dc;
+  --global-hover-color: #66e2d3;
+  --global-hover-text-color: #1d1d1b;
+}
+
+html[data-theme="dark"] .publications .abbr abbr,
+html[data-theme="dark"] .publications .abbr abbr a {
+  color: #1d1d1b !important;
+}
